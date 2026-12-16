@@ -24,9 +24,11 @@ export function TipsSection({ focus, onFocusDone }: { focus: string | null; onFo
     setFlash(focus);
     const t1 = window.setTimeout(() => {
       document.getElementById(`tip-${focus}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      /* Release the focus only after the scroll has run, otherwise the
+         effect cleanup cancels the pending scroll. */
+      onFocusDone();
     }, 80);
     const t2 = window.setTimeout(() => setFlash(null), 2200);
-    onFocusDone();
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);

@@ -89,7 +89,7 @@ function Terminal() {
   );
 }
 
-export function Hero() {
+export function Hero({ onBrowseScripts }: { onBrowseScripts?: () => void }) {
   const stats = [
     { icon: Code2, value: scripts.length, label: "Ready-to-run scripts" },
     { icon: Wrench, value: tools.length, label: "Curated tools" },
@@ -98,7 +98,7 @@ export function Hero() {
   ];
 
   return (
-    <section id="top" className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40">
+    <section id="top" className="relative isolate overflow-hidden pt-20 pb-20 sm:pt-24">
       <div className="bg-grid absolute inset-0 -z-10" aria-hidden />
       <div
         className="absolute top-[-10%] left-1/2 -z-10 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-40 blur-[110px]"
@@ -114,7 +114,7 @@ export function Hero() {
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="animate-fade-up">
           <a
-            href="#security"
+            href="security.html"
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pr-4 pl-2 text-sm text-muted backdrop-blur transition hover:border-brand/50"
           >
             <span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white dark:text-[#06101f]">NEW</span>
@@ -133,21 +133,22 @@ export function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="#scripts"
+              href="scripts.html"
+              onClick={onBrowseScripts ? (e) => { e.preventDefault(); onBrowseScripts(); } : undefined}
               className="group inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-[15px] font-semibold text-white shadow-xl shadow-brand/30 transition hover:-translate-y-0.5 hover:brightness-110 dark:text-[#06101f]"
             >
               Browse scripts
               <ArrowRight className="size-4 transition group-hover:translate-x-1" />
             </a>
             <a
-              href="#security"
+              href="security.html"
               className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-6 py-3.5 text-[15px] font-semibold transition hover:-translate-y-0.5 hover:border-brand/50"
             >
               <ShieldCheck className="size-4 text-brand" />
               Security Hub
             </a>
             <a
-              href="#learn"
+              href="learn.html"
               className="inline-flex items-center gap-2 px-3 py-3.5 text-[15px] font-semibold text-muted transition hover:text-fg"
             >
               <BookOpen className="size-4" />

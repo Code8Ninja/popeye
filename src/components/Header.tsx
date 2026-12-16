@@ -1,21 +1,15 @@
 import { useEffect, useState } from "react";
 import { Command, Menu, Moon, Search, Sun, TerminalSquare, X } from "lucide-react";
 import { cn } from "../utils/cn";
-
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#scripts", label: "Scripts" },
-  { href: "#tools", label: "Tools" },
-  { href: "#tips", label: "Tips & Tricks" },
-  { href: "#security", label: "Security Hub" },
-  { href: "#learn", label: "Learn" },
-];
+import { navRoutes, type RouteId } from "../routes";
 
 export function Header({
+  page,
   theme,
   onToggleTheme,
   onOpenSearch,
 }: {
+  page: RouteId;
   theme: "dark" | "light";
   onToggleTheme: () => void;
   onOpenSearch: () => void;
@@ -35,6 +29,12 @@ export function Header({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const linkClass = (id: RouteId) =>
+    cn(
+      "rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-surface2 hover:text-fg",
+      page === id ? "bg-surface2 text-fg" : "text-muted"
+    );
+
   return (
     <header
       className={cn(
@@ -45,7 +45,7 @@ export function Header({
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <a href="#top" className="group flex items-center gap-2.5" aria-label="PyToolbox home">
+        <a href="index.html" className="group flex items-center gap-2.5" aria-label="PyToolbox home">
           <span className="grid size-9 place-items-center rounded-xl bg-brand text-white shadow-lg shadow-brand/30 transition group-hover:rotate-[-6deg] dark:text-[#06101f]">
             <TerminalSquare className="size-5" />
           </span>
@@ -55,11 +55,12 @@ export function Header({
         </a>
 
         <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {links.map((l) => (
+          {navRoutes.map((l) => (
             <a
-              key={l.href}
-              href={l.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-surface2 hover:text-fg"
+              key={l.id}
+              href={l.file}
+              className={linkClass(l.id)}
+              aria-current={page === l.id ? "page" : undefined}
             >
               {l.label}
             </a>
@@ -105,12 +106,16 @@ export function Header({
 
       {open && (
         <nav className="animate-pop border-t border-line bg-bg px-4 py-3 lg:hidden" aria-label="Mobile">
-          {links.map((l) => (
+          {navRoutes.map((l) => (
             <a
-              key={l.href}
-              href={l.href}
+              key={l.id}
+              href={l.file}
               onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-3 text-base font-medium text-fg hover:bg-surface2"
+              aria-current={page === l.id ? "page" : undefined}
+              className={cn(
+                "block rounded-lg px-3 py-3 text-base font-medium hover:bg-surface2",
+                page === l.id ? "bg-surface2 text-fg" : "text-fg"
+              )}
             >
               {l.label}
             </a>

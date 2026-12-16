@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node --experimental-strip-types scripts/build-pages.mjs",
+    "build:html": "node --experimental-strip-types scripts/generate-html.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

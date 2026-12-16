@@ -4,11 +4,11 @@ import { learnResources } from "../data/resources";
 import { Badge, Chip, SectionHeader, difficultyStyle } from "./ui";
 
 const path = [
-  { t: "Python fundamentals", d: "Variables, loops, functions, files, modules. Build 3 small scripts from this site.", link: "#scripts" },
-  { t: "Networking & Linux", d: "TCP/IP, DNS, HTTP and the command line. Break nothing, observe everything.", link: "#tools" },
-  { t: "Web security basics", d: "OWASP Top 10 and PortSwigger Academy labs. Practise on DVWA and Juice Shop.", link: "#learn" },
-  { t: "Automate & tool-build", d: "Write your own recon, log-analysis and audit tools in Python.", link: "#scripts" },
-  { t: "Compete & contribute", d: "CTFs, bug bounty programs and open-source security projects.", link: "#security" },
+  { t: "Python fundamentals", d: "Variables, loops, functions, files, modules. Build 3 small scripts from this site.", link: "scripts.html" },
+  { t: "Networking & Linux", d: "TCP/IP, DNS, HTTP and the command line. Break nothing, observe everything.", link: "tools.html" },
+  { t: "Web security basics", d: "OWASP Top 10 and PortSwigger Academy labs. Practise on DVWA and Juice Shop.", link: "learn.html" },
+  { t: "Automate & tool-build", d: "Write your own recon, log-analysis and audit tools in Python.", link: "scripts.html" },
+  { t: "Compete & contribute", d: "CTFs, bug bounty programs and open-source security projects.", link: "security.html" },
 ];
 
 const types = ["Practice", "Course", "Book", "Reference", "Cheat sheet", "Community"] as const;
