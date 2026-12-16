@@ -101,6 +101,44 @@ Light and dark themes are supported. The preference is stored in `localStorage`
 under `pytoolbox:theme` and applied before first paint to avoid a flash. Saved scripts live
 under `pytoolbox:favorites` and persist across pages.
 
+## Deploying to Vercel
+
+The project is a static site: every page is a fully inlined HTML file, so there is no server to
+run. [`vercel.json`](vercel.json) pins the whole thing down:
+
+```jsonc
+{
+  "framework": null,                            // treated as a static "Other" project
+  "buildCommand": "npm run build:html && npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci"
+}
+```
+
+`npm run build:html` regenerates the seven HTML shells from `src/routes.ts`, and
+`npm run build` compiles each one with its own isolated Vite build so the output is fully inlined.
+Node 22 is required (see `engines` in `package.json`) because the build scripts use
+`--experimental-strip-types`.
+
+### Option A — GitHub integration (recommended)
+
+1. Go to [vercel.com/new](https://vercel.com/new) → **Import Project** → pick `Code8Ninja/popeye`.
+2. Vercel reads `vercel.json` and builds automatically — no settings to change.
+3. Deploy. Every later push to `main` redeploys on its own.
+
+### Option B — CLI
+
+```bash
+npx vercel login
+npx vercel --prod
+```
+
+### URLs
+
+Because the pages are plain files, the deployed URLs keep their extension:
+`/` , `/scripts.html`, `/tools.html`, `/tips.html`, `/security.html`, `/learn.html`, `/about.html`.
+The relative `.html` links mean the same build also works from a local folder or straight off disk.
+
 ## Disclaimer
 
 Scripts and tools are provided for educational and lawful use, "as is" and without warranty.
