@@ -133,6 +133,23 @@ npx vercel login
 npx vercel --prod
 ```
 
+### Option C — GitHub Actions (already in this repo)
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys to Vercel production on
+every push to `main`. It runs on GitHub's own infrastructure, installs with `npm ci`, builds all
+seven pages, then hands the source to Vercel, which builds it from `vercel.json`.
+
+It needs three repository secrets (**Settings → Secrets and variables → Actions**):
+
+| Secret | Where to find it |
+| --- | --- |
+| `VERCEL_TOKEN` | [vercel.com/account/tokens](https://vercel.com/account/tokens) → Create Token |
+| `VERCEL_ORG_ID` | Vercel → your team → Settings → General → **Team ID** |
+| `VERCEL_PROJECT_ID` | Vercel → the project → Settings → General → **Project ID** |
+
+Until those are set the job skips itself with a notice instead of failing, so pushing to `main`
+never breaks. You can also trigger it by hand with **Actions → Deploy to Vercel → Run workflow**.
+
 ### URLs
 
 Because the pages are plain files, the deployed URLs keep their extension:
