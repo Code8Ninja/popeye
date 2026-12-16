@@ -34,6 +34,12 @@ export interface Tool {
   lang?: string;
   free: boolean;
   featured?: boolean;
+  /** How to install it. */
+  install?: string;
+  /** A real, runnable example. */
+  usage?: string;
+  /** The traps that catch people out. */
+  pitfalls?: string[];
 }
 
 export interface Tip {
@@ -42,6 +48,8 @@ export interface Tip {
   category: string;
   body: string;
   code: string;
+  /** In-house explanation of anything in the snippet that points outside the page. */
+  notes?: string[];
 }
 
 export interface AwesomeList {
@@ -49,6 +57,10 @@ export interface AwesomeList {
   url: string;
   description: string;
   group: string;
+  /** What is actually inside the collection. */
+  contents?: string;
+  /** How to get the most out of it. */
+  howto?: string;
 }
 
 export interface LearnResource {
@@ -58,4 +70,12 @@ export interface LearnResource {
   type: "Practice" | "Course" | "Book" | "Reference" | "Community" | "Cheat sheet";
   level: Difficulty;
   free: boolean;
+  /** What you will actually be able to do afterwards. */
+  outcome?: string;
+  /** A hands-on task to try it. */
+  exercise?: string;
+  /** What to do when you get stuck. */
+  stuck?: string;
+  /** Extra in-house background so the page stands alone. */
+  notes?: string[];
 }

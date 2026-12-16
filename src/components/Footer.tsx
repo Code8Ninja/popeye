@@ -1,17 +1,11 @@
-import { ArrowUp, ExternalLink, Heart, TerminalSquare } from "lucide-react";
+import { ArrowUp, Heart, TerminalSquare } from "lucide-react";
 import { navRoutes, type RouteId } from "../routes";
-
-const sources = [
-  { name: "Awesome-Hacking", url: "https://github.com/hack-with-github/awesome-hacking" },
-  { name: "HackerOne: 104 Hacking Tools & Resources", url: "https://www.hackerone.com/blog/104-hacking-tools-and-resources" },
-  { name: "Wiz: Open-Source Code Security Tools", url: "https://www.wiz.io/academy/application-security/open-source-code-security-tools" },
-];
 
 export function Footer({ page }: { page: RouteId }) {
   return (
     <footer className="border-t border-line bg-surface/40">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
             <a href="index.html" className="inline-flex items-center gap-2.5">
               <span className="grid size-9 place-items-center rounded-xl bg-brand text-white dark:text-[#06101f]">
@@ -21,9 +15,10 @@ export function Footer({ page }: { page: RouteId }) {
                 Py<span className="text-brand">Toolbox</span>
               </span>
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              A free, curated home for practical Python automation, developer tooling and security learning. Built
-              to save people time.
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+              A free, curated home for practical Python automation, developer tooling and security learning.
+              The scripts, tools, tips and guides live here — install what you need, read what you need, and
+              keep going without leaving the page.
             </p>
           </div>
 
@@ -38,24 +33,6 @@ export function Footer({ page }: { page: RouteId }) {
                     className="transition hover:text-fg"
                   >
                     {r.short}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-3 text-sm font-bold">Inspired by</h4>
-            <ul className="space-y-2 text-sm text-muted">
-              {sources.map((s) => (
-                <li key={s.url}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-start gap-1.5 transition hover:text-fg"
-                  >
-                    {s.name} <ExternalLink className="mt-1 size-3 shrink-0" />
                   </a>
                 </li>
               ))}

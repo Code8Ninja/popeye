@@ -1,10 +1,14 @@
 import type { AwesomeList, LearnResource } from "./types";
+import { learnDetails } from "./learnDetail";
+import { awesomeDetails } from "./awesomeDetail";
 
 const a = (group: string, name: string, url: string, description: string): AwesomeList => ({
   group,
   name,
   url,
   description,
+  /* In-house summary of what the collection contains and how to use it. */
+  ...(awesomeDetails[name] ?? {}),
 });
 
 export const awesomeGroups = [
@@ -96,3 +100,9 @@ export const learnResources: LearnResource[] = [
   { name: "Python Discord", url: "https://www.pythondiscord.com", description: "Friendly 400k+ member community to ask questions and learn together.", type: "Community", level: "Beginner", free: true },
   { name: "Exploit-DB", url: "https://www.exploit-db.com", description: "Archive of public exploits and vulnerable software for researchers.", type: "Reference", level: "Advanced", free: true },
 ];
+
+/** Learn resources enriched with in-house outcomes, exercises and hints. */
+export const learnResourcesEnriched: LearnResource[] = learnResources.map((r) => ({
+  ...r,
+  ...(learnDetails[r.name] ?? {}),
+}));

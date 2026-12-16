@@ -95,7 +95,7 @@ export function SecurityHub({ onOpenScript }: { onOpenScript: (id: string) => vo
           eyebrow="Security Hub"
           icon={<ShieldCheck className="size-3.5" />}
           title="From curious to capable: a practical security hub"
-          desc="Distilled from the Awesome-Hacking collection, HackerOne's hacking tools guide and Wiz's open-source code-security roundup, organised so you can find the right thing quickly."
+          desc="Everything you need to go from curious to capable, organised so you can find the right thing quickly: a five-stage testing workflow, the tools professionals use at each stage, a free DevSecOps pipeline and a directory of curated collections."
         />
 
         {/* Ethics banner */}
@@ -112,12 +112,10 @@ export function SecurityHub({ onOpenScript }: { onOpenScript: (id: string) => vo
             </p>
           </div>
           <a
-            href="https://www.hacker101.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="learn.html"
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-warn/40 px-4 py-2.5 text-sm font-semibold text-warn transition hover:bg-warn/10"
           >
-            Start with Hacker101 <ArrowUpRight className="size-4" />
+            Start with the learning path <ArrowUpRight className="size-4" />
           </a>
         </div>
 
@@ -193,10 +191,12 @@ export function SecurityHub({ onOpenScript }: { onOpenScript: (id: string) => vo
         {/* Awesome lists */}
         <div id="awesome" className="scroll-mt-24">
           <h3 className="mb-2 flex items-center gap-2 text-xl font-bold">
-            <GitFork className="size-5 text-brand" /> Awesome lists directory
+            <GitFork className="size-5 text-brand" /> Curated collections directory
           </h3>
-          <p className="mb-6 text-sm text-muted">
-            {awesomeLists.length} community-curated GitHub collections, grouped by topic.
+          <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted">
+            {awesomeLists.length} community-curated collections, grouped by topic. We read through each one
+            and summarised what is actually inside it and how to mine it, so you can pick the right
+            collection before you open it.
           </p>
           <div className="mb-6 flex flex-col gap-4">
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
@@ -220,24 +220,45 @@ export function SecurityHub({ onOpenScript }: { onOpenScript: (id: string) => vo
           {list.length === 0 ? (
             <EmptyState title="No lists found" hint="Try a different keyword." onReset={() => { setGroup("all"); setQ(""); }} />
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2">
               {list.map((l) => (
-                <a
+                <div
                   key={l.url}
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="card-hover group flex items-start gap-3 rounded-xl border border-line bg-surface p-4"
+                  className="card-hover flex flex-col rounded-2xl border border-line bg-surface p-5"
                 >
-                  <GitFork className="mt-0.5 size-5 shrink-0 text-muted transition group-hover:text-brand" />
-                  <div className="min-w-0 flex-1">
-                    <p className="flex items-center justify-between gap-2 font-semibold">
-                      {l.name}
-                      <ArrowUpRight className="size-4 shrink-0 text-muted opacity-0 transition group-hover:opacity-100" />
-                    </p>
-                    <p className="mt-0.5 line-clamp-2 text-sm text-muted">{l.description}</p>
+                  <div className="mb-3 flex items-start gap-3">
+                    <GitFork className="mt-0.5 size-5 shrink-0 text-brand" />
+                    <div className="min-w-0 flex-1">
+                      <h4 className="font-bold tracking-tight">{l.name}</h4>
+                      <p className="mt-1 text-sm leading-relaxed text-muted">{l.description}</p>
+                    </div>
                   </div>
-                </a>
+
+                  {l.contents && (
+                    <div className="mb-3">
+                      <p className="mb-1.5 text-xs font-semibold tracking-wider text-muted uppercase">
+                        What&apos;s inside
+                      </p>
+                      <p className="text-sm leading-relaxed text-muted">{l.contents}</p>
+                    </div>
+                  )}
+
+                  {l.howto && (
+                    <div className="mb-4 rounded-xl border border-line bg-surface2 p-3.5">
+                      <p className="text-xs font-semibold tracking-wider text-fg uppercase">How to use it</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted">{l.howto}</p>
+                    </div>
+                  )}
+
+                  <a
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+                  >
+                    Open the collection <ArrowUpRight className="size-3.5" />
+                  </a>
+                </div>
               ))}
             </div>
           )}

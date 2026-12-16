@@ -3,7 +3,7 @@ import { BookOpen, CornerDownLeft, ExternalLink, FileCode2, Lightbulb, Search, W
 import { scripts } from "../data/scripts";
 import { tools } from "../data/tools";
 import { tips } from "../data/tips";
-import { awesomeLists, learnResources } from "../data/resources";
+import { awesomeLists, learnResourcesEnriched } from "../data/resources";
 import { cn } from "../utils/cn";
 
 type Item = {
@@ -12,7 +12,7 @@ type Item = {
   title: string;
   sub: string;
   haystack: string;
-  action: { type: "script" | "tip" | "url"; value: string };
+  action: { type: "script" | "tip" | "url" | "page"; value: string };
 };
 
 const icons = { Script: FileCode2, Tool: Wrench, Tip: Lightbulb, List: GitFork, Learn: BookOpen };
@@ -43,20 +43,20 @@ const all: Item[] = [
     action: { type: "tip", value: t.id },
   })),
   ...awesomeLists.map<Item>((l) => ({
-    key: "l-" + l.url,
+    key: "l-" + l.name,
     kind: "List",
-    title: "Awesome " + l.name,
+    title: l.name,
     sub: l.description,
-    haystack: `${l.name} ${l.description} awesome`.toLowerCase(),
-    action: { type: "url", value: l.url },
+    haystack: `${l.name} ${l.description} ${l.group} awesome collection`.toLowerCase(),
+    action: { type: "page", value: "security.html#awesome" },
   })),
-  ...learnResources.map<Item>((r) => ({
-    key: "r-" + r.url,
+  ...learnResourcesEnriched.map<Item>((r) => ({
+    key: "r-" + r.name,
     kind: "Learn",
     title: r.name,
-    sub: r.description,
-    haystack: `${r.name} ${r.description} ${r.type}`.toLowerCase(),
-    action: { type: "url", value: r.url },
+    sub: r.outcome ?? r.description,
+    haystack: `${r.name} ${r.description} ${r.type} ${r.outcome ?? ""}`.toLowerCase(),
+    action: { type: "page", value: "learn.html" },
   })),
 ];
 
@@ -126,6 +126,7 @@ export function CommandPalette({
     onClose();
     if (item.action.type === "script") onScript(item.action.value);
     else if (item.action.type === "tip") onTip(item.action.value);
+    else if (item.action.type === "page") window.location.href = item.action.value;
     else window.open(item.action.value, "_blank", "noopener,noreferrer");
   };
 

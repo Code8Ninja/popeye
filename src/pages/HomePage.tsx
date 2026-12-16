@@ -3,7 +3,7 @@ import { Hero } from "../components/Hero";
 import { scripts } from "../data/scripts";
 import { tools } from "../data/tools";
 import { tips } from "../data/tips";
-import { awesomeLists, learnResources } from "../data/resources";
+import { awesomeLists, learnResourcesEnriched } from "../data/resources";
 import { navRoutes, type RouteId } from "../routes";
 import { usePage } from "../components/SiteLayout";
 
@@ -22,7 +22,7 @@ const countFor: Partial<Record<RouteId, string>> = {
   tools: `${tools.length} curated tools`,
   tips: `${tips.length} tips & tricks`,
   security: `${awesomeLists.length} awesome lists`,
-  learn: `${learnResources.length} learning links`,
+  learn: `${learnResourcesEnriched.length} learning guides`,
   about: "The author",
 };
 

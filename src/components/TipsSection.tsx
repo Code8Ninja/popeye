@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Lightbulb } from "lucide-react";
+import { Info, Lightbulb } from "lucide-react";
 import { tipCategories, tips } from "../data/tips";
 import { PythonCode } from "./PythonCode";
 import { Badge, Chip, CopyButton, SectionHeader } from "./ui";
@@ -87,6 +87,21 @@ export function TipsSection({ focus, onFocusDone }: { focus: string | null; onFo
                 <PythonCode code={t.code} lineNumbers={false} />
               </div>
             </div>
+            {t.notes && t.notes.length > 0 && (
+              <div className="border-t border-line px-5 py-4">
+                <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted uppercase">
+                  <Info className="size-3.5" /> How this works
+                </p>
+                <ul className="space-y-2">
+                  {t.notes.map((n) => (
+                    <li key={n} className="flex gap-2.5 text-sm leading-relaxed text-muted">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                      {n}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </article>
         ))}
       </div>

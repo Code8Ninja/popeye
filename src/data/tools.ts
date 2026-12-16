@@ -1,4 +1,5 @@
 import type { Tool } from "./types";
+import { toolDetails } from "./toolsDetail";
 
 const t = (
   name: string,
@@ -7,7 +8,17 @@ const t = (
   description: string,
   tags: string[],
   opts: Partial<Tool> = {}
-): Tool => ({ name, url, category, description, tags, free: true, ...opts });
+): Tool => ({
+  name,
+  url,
+  category,
+  description,
+  tags,
+  free: true,
+  /* Merge the in-house cheat-sheet for this tool (install / example / pitfalls). */
+  ...toolDetails[name],
+  ...opts,
+});
 
 export const toolCategories = [
   "Python Libraries",

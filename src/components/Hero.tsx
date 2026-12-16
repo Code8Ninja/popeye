@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Code2, Library, ShieldCheck, Sparkles, Wrench } f
 import { scripts } from "../data/scripts";
 import { tools } from "../data/tools";
 import { tips } from "../data/tips";
-import { awesomeLists, learnResources } from "../data/resources";
+import { awesomeLists, learnResourcesEnriched } from "../data/resources";
 
 const session: { kind: "cmd" | "out" | "ok"; text: string }[] = [
   { kind: "cmd", text: "python organizer.py ~/Downloads --dry-run" },
@@ -94,7 +94,7 @@ export function Hero({ onBrowseScripts }: { onBrowseScripts?: () => void }) {
     { icon: Code2, value: scripts.length, label: "Ready-to-run scripts" },
     { icon: Wrench, value: tools.length, label: "Curated tools" },
     { icon: Sparkles, value: tips.length, label: "Tips & tricks" },
-    { icon: Library, value: awesomeLists.length + learnResources.length, label: "Learning links" },
+    { icon: Library, value: awesomeLists.length + learnResourcesEnriched.length, label: "Guides & resources" },
   ];
 
   return (

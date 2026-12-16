@@ -44,6 +44,40 @@ npm run preview      # preview the production build
 
 `npm run build` runs Vite once per page so each output file ends up fully inlined.
 
+## In-house content
+
+Tools, Learn and Security Hub are written to be self-sufficient: the explanation lives on the
+page, so a visitor never has to bounce to somebody else's website to get the answer.
+
+| Data file | What it holds |
+| --- | --- |
+| `src/data/toolsDetail.ts` | Per-tool cheat sheet: `install`, `usage` (a runnable example) and `pitfalls`, for all 92 tools |
+| `src/data/learnDetail.ts` | Per-resource `outcome`, `exercise`, `stuck` and `notes`, plus the download/lab link policy sets |
+| `src/data/awesomeDetail.ts` | Per-collection `contents` and `howto` summaries for all 45 curated collections |
+
+These are merged into the catalogue in `src/data/tools.ts` and `src/data/resources.ts`, so the
+components stay declarative.
+
+### Link policy
+
+Outbound links are kept **only where something actually has to be fetched**:
+
+- **Tools** — every tool is software you install, so the tool modal has one "Official download &
+  docs" link. Nothing else in the tool card links out.
+- **Learn** — a resource gets a link only if it is software to download (`downloadResources`) or
+  a hosted lab the hands-on exercise has to run inside (`labResources`). Pure-reading resources
+  such as the Python tutorial, the OWASP Top 10 or MITRE ATT&CK have **no** link — their content
+  is written on the page instead.
+- **Security Hub** — each curated collection links to the collection itself, but every card also
+  carries a first-party summary of what is inside it and how to mine it.
+
+Two helper scripts keep this honest:
+
+```bash
+node scripts/check-coverage.mjs   # every tool / resource / collection has its detail entry
+node scripts/audit-links.mjs      # outbound link inventory by host
+```
+
 ## Keyboard shortcuts
 
 | Shortcut | Action |

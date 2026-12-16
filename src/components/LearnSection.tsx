@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Flag, GraduationCap, Map as MapIcon } from "lucide-react";
-import { learnResources } from "../data/resources";
+import { ArrowUpRight, Flag, GraduationCap, Map as MapIcon, Target } from "lucide-react";
+import { learnResourcesEnriched } from "../data/resources";
+import { downloadResources, labResources } from "../data/learnDetail";
 import { Badge, Chip, SectionHeader, difficultyStyle } from "./ui";
 
 const path = [
@@ -18,7 +19,7 @@ export function LearnSection() {
   const [free, setFree] = useState(false);
 
   const list = useMemo(
-    () => learnResources.filter((r) => (type === "all" || r.type === type) && (!free || r.free)),
+    () => learnResourcesEnriched.filter((r) => (type === "all" || r.type === type) && (!free || r.free)),
     [type, free]
   );
 
@@ -28,7 +29,7 @@ export function LearnSection() {
         eyebrow="Learning Resources"
         icon={<GraduationCap className="size-3.5" />}
         title="A free path from zero to confident"
-        desc="Follow a proven order of learning, then dive into the best labs, books and communities on the internet."
+        desc="Follow a proven order of learning, then dive into the best labs, books and communities — each with what you will be able to do afterwards and a hands-on exercise to try it."
       />
 
       <h3 className="mb-5 flex items-center gap-2 text-xl font-bold">
@@ -50,11 +51,11 @@ export function LearnSection() {
       </ol>
 
       <div className="mb-6 flex flex-wrap items-center gap-2">
-        <Chip active={type === "all"} onClick={() => setType("all")} count={learnResources.length}>
+        <Chip active={type === "all"} onClick={() => setType("all")} count={learnResourcesEnriched.length}>
           All
         </Chip>
         {types.map((t) => (
-          <Chip key={t} active={type === t} onClick={() => setType(t)} count={learnResources.filter((r) => r.type === t).length}>
+          <Chip key={t} active={type === t} onClick={() => setType(t)} count={learnResourcesEnriched.filter((r) => r.type === t).length}>
             {t}
           </Chip>
         ))}
@@ -64,28 +65,78 @@ export function LearnSection() {
         </label>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 lg:grid-cols-2">
         {list.map((r) => (
-          <a
-            key={r.name}
-            href={r.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="card-hover group flex flex-col rounded-2xl border border-line bg-surface p-5"
-          >
-            <div className="mb-2 flex items-start justify-between gap-3">
-              <h4 className="font-bold tracking-tight">{r.name}</h4>
-              <ArrowUpRight className="size-4 shrink-0 text-muted transition group-hover:text-brand" />
+          <article key={r.name} className="flex flex-col rounded-2xl border border-line bg-surface">
+            <div className="p-5 pb-4">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <Badge className="bg-brand/10 text-brand">
+                  <Flag className="size-3" /> {r.type}
+                </Badge>
+                <Badge className={difficultyStyle[r.level]}>{r.level}</Badge>
+                <Badge className={r.free ? "bg-ok/12 text-ok" : "bg-surface2 text-muted"}>{r.free ? "Free" : "Paid / freemium"}</Badge>
+              </div>
+              <h3 className="text-lg font-bold tracking-tight">{r.name}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{r.description}</p>
+
+              {r.outcome && (
+                <div className="mt-4 rounded-xl border border-ok/25 bg-ok/5 p-3.5">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-ok uppercase">
+                    <Target className="size-3.5" /> What you will be able to do
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{r.outcome}</p>
+                </div>
+              )}
+
+              {r.exercise && (
+                <div className="mt-3 rounded-xl border border-line bg-surface2 p-3.5">
+                  <p className="text-xs font-semibold tracking-wider text-fg uppercase">Try it</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{r.exercise}</p>
+                </div>
+              )}
+
+              {r.notes && r.notes.length > 0 && (
+                <div className="mt-3">
+                  <p className="mb-1.5 text-xs font-semibold tracking-wider text-muted uppercase">
+                    Good to know
+                  </p>
+                  <ul className="space-y-2">
+                    {r.notes.map((n) => (
+                      <li key={n} className="flex gap-2.5 text-sm leading-relaxed text-muted">
+                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                        {n}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {r.stuck && (
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  <strong className="font-semibold text-fg">Stuck?</strong> {r.stuck}
+                </p>
+              )}
             </div>
-            <p className="flex-1 text-sm leading-relaxed text-muted">{r.description}</p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              <Badge className="bg-brand/10 text-brand">
-                <Flag className="size-3" /> {r.type}
-              </Badge>
-              <Badge className={difficultyStyle[r.level]}>{r.level}</Badge>
-              <Badge className={r.free ? "bg-ok/12 text-ok" : "bg-surface2 text-muted"}>{r.free ? "Free" : "Paid / freemium"}</Badge>
-            </div>
-          </a>
+
+            {(downloadResources.has(r.name) || labResources.has(r.name)) && (
+              <div className="mt-auto border-t border-line px-5 py-3.5">
+                <a
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+                >
+                  {downloadResources.has(r.name) ? "Download it" : "Open the lab"}{" "}
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+                <p className="mt-1 text-xs text-muted">
+                  {downloadResources.has(r.name)
+                    ? "This one is software you have to fetch to use it — everything else you need is written up right here."
+                    : "The hands-on exercise has to run inside this lab environment, so it links out — the briefing is on this page."}
+                </p>
+              </div>
+            )}
+          </article>
         ))}
       </div>
     </section>

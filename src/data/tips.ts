@@ -109,6 +109,11 @@ urls = [f"https://httpbin.org/delay/1?i={i}" for i in range(10)]
 with ThreadPoolExecutor(max_workers=10) as pool:
     codes = list(pool.map(lambda u: requests.get(u).status_code, urls))
 print(codes)    # ~1 second instead of ~10`,
+    notes: [
+      "httpbin.org is a public HTTP testing service. Its /delay/<seconds> endpoint simply waits before replying, which is exactly what you need to simulate a slow API and see whether your code overlaps the waits or serialises them.",
+      "Do not benchmark against a public service — network jitter and the server's own rate limits will lie to you. Spin up a local delay instead: run a tiny server with time.sleep(1) in the handler, or use aiohttp's own test server, and point the same script at 127.0.0.1.",
+      "The rule of thumb: threads for I/O-bound work, processes for CPU-bound work. If your task spends its time waiting on a socket, more threads help; if it burns CPU, more threads actually make it slower because of the GIL.",
+    ],
   },
   {
     id: "timeit",
@@ -176,6 +181,11 @@ curl -s https://api.github.com/repos/python/cpython | python -m json.tool
 
 # one-line base64:
 python -c "import base64;print(base64.b64encode(b'hello').decode())"`,
+    notes: [
+      "python -m http.server serves the current directory over HTTP with no extra dependency — the fastest way to preview a static site or hand a folder to a colleague on your LAN. It is read-only, has no auth, and by default it binds to all interfaces, so never run it on an untrusted network.",
+      "The curl one-liner pipes any JSON response into json.tool to pretty-print it. The api.github.com/repos/<owner>/<repo> endpoint returns public repository metadata and needs no token, which makes it a handy smoke test that your network and TLS setup work. The same trick works with any JSON API: fetch it, pipe it through json.tool, and you can read the structure.",
+      "For quick inspection without a network call, python -m json.tool file.json works the same way.",
+    ],
   },
   {
     id: "argparse-typer",
@@ -208,6 +218,11 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uv init myproj && cd myproj
 uv add requests rich
 uv run python main.py`,
+    notes: [
+      "uv is a fast Python package and project manager written in Rust. It replaces pip, pip-tools and virtualenv in one tool, resolves dependencies far quicker, and manages a lockfile per project.",
+      "The install line downloads the official installer from astral.sh and runs it in your shell. If you would rather not pipe a remote script into your shell, download it, read it, and run it yourself — or install the standalone binary for your platform.",
+      "The uv commands after that map cleanly: uv init creates a project with a pyproject.toml, uv add requests rich adds dependencies, and uv run executes your code inside the project environment without you activating anything by hand.",
+    ],
   },
   {
     id: "single-file",
@@ -223,6 +238,11 @@ from rich import print
 print(requests.get("https://api.github.com").json().keys())
 
 # run it:  uv run script.py`,
+    notes: [
+      "PEP 723 lets a single .py file declare its own dependencies in a comment block. Any runner that understands it can build a throwaway environment for that one file and run it — no project folder, no requirements.txt, no activation step.",
+      "uv run script.py reads that metadata, resolves the dependencies into a cached environment, and executes the file. The same pattern works with pipx run and with docker run using a generated requirements file.",
+      "The example calls the public GitHub REST API, which needs no authentication, and prints the top-level keys of the response — a one-line check that networking, TLS and JSON parsing all work in the freshly built environment.",
+    ],
   },
   {
     id: "secrets",
